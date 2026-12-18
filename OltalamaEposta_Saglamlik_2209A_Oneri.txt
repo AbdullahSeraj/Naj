@@ -1,0 +1,138 @@
+TÜB?TAK 2209-A
+Üniversite Ö?rencileri Ara?t?rma Projeleri Destekleme Program?
+Ara?t?rma Önerisi
+Proje ba?l???: Oltalama E-postalar?nda Kaynak, Zaman ve Üretken Model Kaymas?na Kar?? TF–IDF Tabanl? Denetimli S?n?fland?rman?n Sa?laml???
+English title: Robustness of TF–IDF Supervised Classification under Source, Temporal and Generative-Model Shift in Phishing Emails
+Program: 2209-A
+Süre: 12 ay    Talep edilen bütçe: 4.800 TL    Program tavan?: 12.000 TL
+Rol	Ad Soyad
+Proje yürütücüsü	M. Najib Seraj Alddin
+Proje orta??	M. Fateh Koudsi
+Akademik dan??man	Dr. Ö?r. Üyesi Mhd Raja Abou Harb
+Ara?t?rman?n yürütülece?i kurum: Biruni Üniversitesi, Mühendislik ve Do?a Bilimleri Fakültesi, Bilgisayar Mühendisli?i Bölümü, ?stanbul, Türkiye.
+Bu metin TYBS ekine do?rudan yüklenecek ara?t?rma önerisidir. Marka veya ticari ürün ad? içermez.
+Özet ve Anahtar Kelimeler
+Oltalama e-postalar? parola ve ki?isel veri h?rs?zl???nda yayg?n bir kanald?r. 2025 y?l?nda kamuya aç?k izleme yakla??k 3,8 milyon oltalama sald?r?s? saym??; 2026 tarihli bir ihlal raporu ihlallerin yüzde 16’s?nda oltalamay? i?aret etmi?tir. Literatürde TF–IDF ve klasik denetimli modellerle yüzde 98–99 civar? skorlar bildirilmi?tir. Bu düzeyde bir iç-da??l?m do?rulu?u tek ba??na ara?t?rma riski ta??maz. As?l aç?k, modelin yeni dönem oltalama metinlerinde, üretken bir dil modeliyle yeniden yaz?lm?? oltalama metinlerinde ve e?itimde hiç kullan?lmam?? ayr? bir e-posta derlemesinde ne kadar dü?tü?ünün ölçülmemi? olmas?d?r. Bu proje, ?ngilizce ileti gövdesine dayal? TF–IDF özellikleriyle klasik bir denetimli s?n?fland?r?c?n?n kaynak, zaman ve üretken-model kaymas? alt?ndaki sa?laml???n? inceler. Oltalama için Nazario derlemesi, me?ru s?n?f için SpamAssassin ile Enron olmak üzere iki ayr? kaynak kullan?l?r; kaynak ve tarih izleri temizlikte kald?r?l?r; yak?n kopyalar ayn? bölünme grubunda tutulur. Kesim y?l? T=2018 sonras? iletiler zaman testine ayr?l?r. Üretken yeniden yaz?m e?le?tirilmi? örneklerle McNemar s?namas?na girer. D?? sa?laml?k kümesi, her iki s?n?f? içeren CEAS-08 derlemesidir. Kelime tabanl? TF–IDF ile kelime+karakter n-gram? kar??la?t?r?l?r; dördüncü hipotez karakter n-gramlar?n?n dü?ü?ü azaltaca??n? söyler. Ba?ar? ölçütleri Matthews korelasyon katsay?s?, kesinlik–an?msama e?risi alt? alan ve yüzde 1 yanl?? alarm oran?nda an?msamad?r. Arayüz yaln?zca etiketi de?il, karar? en çok etkileyen sözcükleri de gösterir. Proje 12 ay sürer ve dört i? paketinden olu?ur; ekip iki lisans ö?rencisi ile bir akademik dan??mandan ibarettir; bütçe 4.800 TL’dir. Beklenen ç?kt?lar çal??an bir arayüz, yaz?l? sa?laml?k protokolü ve bir bildiri tasla??d?r.
+(Sözcük say?s?: 228)
+Anahtar kelimeler: oltalama e-postas? tespiti, sa?laml?k, TF–IDF, üretken model kaymas?, metin s?n?fland?rma
+1.1 Konunun Önemi, Özgün De?er ve Ara?t?rma Sorusu / Hipotez
+Oltalama, ki?iyi parola veya ödeme bilgisi vermeye ikna eden bir sosyal mühendislik sald?r?s?d?r. Anti-Phishing Working Group 2025 y?l?nda yakla??k 3,8 milyon oltalama sald?r?s? saym??t?r [1]. 2026’n?n ikinci çeyre?inde gözlenen sald?r?lar bir önceki çeyre?e göre yüzde 10,1 artm??t?r [2]. Verizon 2026 Veri ?hlali ?ncelemeleri Raporu’nda insan unsuru ihlallerin yüzde 62’sinde yer alm??; oltalama ihlallerin yüzde 16’s?nda görülmü?tür [3].
+Literatür. Do?al dil i?leme ile oltalama tespiti üzerine sistematik incelemeler, özellik ç?kar?m?n?n merkezi oldu?unu ve TF–IDF ile kelime gömme yöntemlerinin yayg?n kullan?ld???n? göstermektedir [4], [5]. Spam ve oltalama kar???m? derlemelerde klasik ö?renme yöntemleri yüksek skorlar bildirmi?tir [6]. Derin ö?renme incelemeleri ise veri kümelerinin zay?f betimlendi?ini ve uyarlanabilirli?in aç?k kald???n? vurgulamaktad?r [7], [8]. Alhogail ve Alsabih gövde metni üzerinde çizge evri?im a?? ile yüzde 98,2 do?ruluk bildirmi?tir [9]. Al Tawil ve arkada?lar? TF–IDF tabanl? çok katmanl? bir modelde 0,98; dönü?türücü modelde 0,99 skorlar? raporlam??t?r [10]. Meléndez ve arkada?lar?nda klasik TF–IDF modeli 0,9876; en iyi dönü?türücü 0,9943 do?rulu?a ula?m??t?r [11]. HELPHED hibrit topluluk modeli 0,9942 F1 skoru vermi?tir; ancak ba?l?k ve ba?lant? özelliklerini de kullan?r [12]. Türkçe spam üzerinde klasik ve dil modeli kar??la?t?rmas? mevcuttur [13]. Çok kaynakl? derlemlerin dikkatli birle?tirilmesi gerekti?i, küratörlü veri çal??malar?nda da gösterilmi?tir [14].
+Bo?luk. Yukar?daki çal??malar?n ço?u tek derlem üzerinde, rastgele bölünmeyle ve iç-da??l?m do?rulu?uyla de?erlendirilmi?tir. Nazario oltalama ile SpamAssassin me?ru postas? gibi farkl? dönem ve kaynaklardan gelen s?n?flar birle?tirildi?inde model oltalamay? de?il kayna?? ö?renebilir. Üretken dil modelleriyle yeniden yaz?lm?? oltalama metinleri ve e?itimde hiç görülmemi? bir d?? derleme için dü?ü?ün büyüklü?ü ço?u çal??mada raporlanmam??t?r. Karakter n-gramlar?n?n bu dü?ü?ü azalt?p azaltmad??? da ayn? protokol alt?nda s?nanmam??t?r.
+Özgün de?er. Bu projenin katk?s? yeni bir algoritma icat etmek de?ildir. Katk? yöntemseldir: (1) iki me?ru kaynak ve bir oltalama kayna??; (2) kaynak/tarih izlerinin temizlenmesi ve aç?k bir kaynak-tahmin denetimi; (3) yak?n kopyalar?n gruplanarak bölünmesi; (4) T y?l?na göre zaman testi; (5) üretken yeniden yaz?mda e?le?tirilmi? McNemar; (6) her iki s?n?f? içeren d?? derleme; (7) kelime ile kelime+karakter n-gram kar??la?t?rmas?; (8) MCC, PR-AUC ve yüzde 1 yanl?? alarmda an?msama; (9) karar? etkileyen sözcüklerin arayüzde gösterilmesi.
+Ara?t?rma sorusu. TF–IDF ve klasik denetimli bir s?n?fland?r?c?, ?ngilizce ileti gövdesi üzerinde e?itildi?inde, (a) T=2018 sonras? oltalama iletilerinde, (b) üretken dil modeliyle yeniden yaz?lm?? oltalama iletilerinde ve (c) e?itimde kullan?lmam?? CEAS-08 d?? derlemesinde performans ne kadar dü?er? Karakter n-gramlar? bu dü?ü?ü azalt?r m??
+Hipotezler. H1?: Zaman testinde MCC dü?ü?ü istatistiksel olarak anlaml? de?ildir. H1?: Dü?ü? anlaml?d?r. H2?: Özgün ile yeniden yaz?lm?? oltalama kararlar? aras?nda McNemar fark? yoktur. H2?: Fark vard?r. H3?: D?? derlemede MCC, iç test MCC’sinden anlaml? biçimde dü?ük de?ildir. H3?: Dü?üktür. H4?: Kelime+karakter n-gram modeli, kelime-yaln?z modele göre dü?ü?ü azaltmaz. H4?: Azalt?r. Anlaml?l?k düzeyi ? = 0,05.
+Çal??ma	Yöntem	Veri	Bildirilen sonuç	S?n?r
+[9]	Çizge a??, gövde	Oltalama gövdesi	%98,2 do?ruluk	Zaman s?n?r? yok
+[10]	TF–IDF / dönü?türücü	18.650 ileti	0,98 / 0,99	Tek derleme
+[11]	TF–IDF SVM / dönü?türücü	119.148 ileti	0,9876 / 0,9943	Sa?laml?k yok
+[12]	Hibrit topluluk	Dengesiz derlem	F1 0,9942	Metin-d??? özellik
+[14]	Küratörlü çok kaynak	Birden fazla derlem	Kaynak birle?tirme uyar?s?	Bu projenin protokolü de?il
+Tablo 1. ?lgili çal??malar?n özeti. Skorlar ortak bir k?yas de?ildir.
+1.2 Amaç ve Hedefler
+Amaç: ?ngilizce oltalama e-postalar?nda TF–IDF tabanl? klasik denetimli s?n?fland?rman?n kaynak, zaman ve üretken model kaymas? alt?ndaki sa?laml???n? ölçmek; karakter n-gramlar?n?n dü?ü?ü azalt?p azaltmad???n? s?namak; karar? etkileyen sözcükleri gösteren bir yerel arayüz sunmakt?r.
+• En az 5.000 temizlenmi?, etiketlenmi? ?ngilizce ileti haz?rlamak; Nazario oltalama [15], SpamAssassin me?ru [16] ve Enron me?ru [17] kaynaklar?n? kullanmak; yak?n kopyalar? gruplamak; kaynak/tarih izlerini kald?rmak; aç?k kaynak-tahmin denetimini tamamlamak (?P1).
+• Do?rulama kümesinde MCC ? 0,70 ve oltalama F1 ? 0,80 sa?layan kelime-TF–IDF ile kelime+karakter n-gram modellerini kilitlemek (?P2).
+• Yerel metin arayüzünde etiketi ve en etkili sözcükleri göstermek; gecikmeyi test kümesi d???nda tutulan havuzda, model yüklendikten sonra medyan ? 2 sn olacak biçimde ölçmek; arayüz ile çevrimd??? model aras?nda 100/100 uyum sa?lamak (?P3).
+• T=2018 sonras? zaman testinde, üretken yeniden yaz?mda ve CEAS-08 d?? derlemesinde MCC, PR-AUC ve %1 yanl?? alarmda an?msama dü?ü?lerini raporlamak; H1–H4’ü ? = 0,05 ile s?namak (?P4).
+2. Yöntem
+Veri. Oltalama s?n?f? Nazario derlemesinden al?n?r [15]. Me?ru s?n?f için iki kaynak kullan?l?r: SpamAssassin genel me?ru postas? [16] ve Enron kurumsal postas? [17]. Böylece modelin tek bir me?ru kaynaktaki üslubu ö?renmesi zorla?t?r?l?r. D?? sa?laml?k kümesi CEAS-08’dir; hem istenmeyen/oltalama hem me?ru s?n?flar? içerir ve e?itim, do?rulama veya iç testte hiçbir örne?i kullan?lmaz [14]. Nazario iletilerinin Date ba?l?klar? ayr??t?r?l?r; tarih çözümlenemeyen iletiler zaman testine al?nmaz. Kesim y?l? T = 2018’dir: e?itim ve do?rulama ? 2018, zaman testi ? 2018+1. Her iki tarafta en az 500 oltalama iletisi yoksa T bir y?l geri al?n?r ve gerekçe yaz?l?r.
+Temizleme ve s?z?nt? önleme. Ba?l?k alanlar? özelliklerden ç?kar?l?r. Adres, telefon ve ba?lant? dizgileri yer tutucuya çevrilir; ba?lant?lar aç?lmaz. Kaynak ad?, klasör yolu ve ham tarih dizgileri gövdeden silinir. Yak?n kopyalar (yüksek örtü?meli gövdeler) ayn? gruba al?n?r; gruplar bölünmede tek parçada kal?r. Aç?k kaynak denetimi: gövde metninden ileti kayna??n? tahmin eden bir yard?mc? s?n?fland?r?c? e?itilir; yüksek do?ruluk, kal?nt? kaynak sinyalinin hâlâ var oldu?unu gösterir ve temizleme s?k?la?t?r?l?r.
+Bölünme. Gruplu ve tabakal? bölünme: yüzde 70 e?itim, yüzde 15 do?rulama, yüzde 15 iç test. Vektörle?tirici yaln?zca e?itimde fit edilir. ?ç test bir kez aç?l?r. Gecikme ölçümü, iç testten ayr? ayr?lm?? do?rulama/gecikme havuzunda yap?l?r; böylece gecikme ko?usu nihai teste s?zmaz.
+Modeller. Adaylar: çok terimli naif Bayes, L2 lojistik ba?lan?m, do?rusal destek vektör makinesi; yeterince h?zl?ysa rastgele orman. ?ki özellik ailesi: (A) kelime TF–IDF; (B) kelime + karakter n-gram TF–IDF. Seçim: do?rulamada MCC ? 0,70 ve oltalama F1 ? 0,80 ko?ulunu sa?layanlar aras?ndan en yüksek oltalama F1. E?ik do?rulamada ayarlan?r ve dondurulur.
+Üretken yeniden yaz?m. ?ç testteki oltalama iletilerinden tabakal? bir alt örnek, anlam? koruyacak biçimde üretken dil modeli API’si ile yeniden yaz?l?r. Özgün–yeniden yaz?lm?? çiftler McNemar (süreklilik düzeltmeli, iki yönlü, ? = 0,05) ile kar??la?t?r?l?r. Bu, H2’nin do?rudan s?namas?d?r.
+Ölçütler. Birincil: MCC, PR-AUC, yüzde 1 yanl?? alarm oran?nda an?msama. Destekleyici: oltalama kesinlik, an?msama, F1. Do?ruluk tek ba??na karar ölçütü de?ildir. Arayüz ba?ar?s?: ayn? 100 ileti için çevrimd??? model ile arayüz ç?kt?s?n?n 100/100 uyumu (etiket). Bu kural, eski 90/100 ile yüzde 85 hedefin çeli?mesini ortadan kald?r?r.
+Aç?klanabilirlik. Do?rusal modellerde her sözcü?ün katk?s? (a??rl?k × TF–IDF) s?ralan?r; arayüz en yüksek katk?ya sahip sözcükleri gösterir. Böylece Bölüm 1.1’deki “karar?n incelenebilir olmas?” iddias? arayüzde somutla??r.
+
+?ekil 1. Sistem mimarisi: çevrimiçi karar+aç?klama yolu ve çevrimd??? e?itim/sa?laml?k de?erlendirmesi.
+3.1 ??–Zaman Çizelgesi
+?P	?çerik	Sorumlu	Aylar	Ç?k?? ölçütü / katk?
+?P1	Çok kaynakl? veri, temizleme, gruplu bölme, kaynak denetimi, T kesimi	M. Fateh Koudsi (yürütücü), M. Najib Seraj Alddin	1–3	?5.000 ileti, dondurulmu? bölme, kaynak denetimi notu. Katk? %25.
+?P2	Kelime ve kelime+karakter modelleri, do?rulama kilidi	M. Najib Seraj Alddin (yürütücü), M. Fateh Koudsi	2–7	MCC ? 0,70 ve F1 ? 0,80. Katk? %30.
+?P3	Arayüz, etkili sözcükler, gecikme havuzu, 100/100 uyum	M. Fateh Koudsi (yürütücü), M. Najib Seraj Alddin	6–9	Medyan ? 2 sn; 100/100 uyum. Katk? %20.
+?P4	Zaman, yeniden yaz?m, CEAS-08, McNemar, H1–H4	Her ikisi	9–12	Üç kayma raporu + hipotez sonuçlar?. Katk? %25.
+Tablo 2. ?? paketleri. A??rl?klar toplam? %100’dür. Literatür tarama veya rapor yazma ayr? ?P de?ildir.
+
+?ekil 2. On iki ayl?k Gantt ?emas?. Ay aral?klar? Tablo 2 ile ayn?d?r.
+3.2 Risk Yönetimi
+?P	Risk (olas?l?k / etki)	B plan?
+?P1	Etik muafiyet gecikir veya Nazario tarihlerinde yeterli örnek yoktur (Orta / Yüksek).	Ay 1’de etik ba?vurusu. Tarih çözümlenemeyen iletiler zaman testine al?nmaz; T her iki tarafta ?500 oltalama kalacak ?ekilde kayd?r?l?r. Yeni ki?isel posta toplanmaz.
+?P2	Do?rulama MCC’si Ay 5 sonunda 0,60’?n alt?ndad?r (Orta / Yüksek).	Karakter n-gram? ve s?n?f a??rl?klar? eklenir. ?ç test aç?lmaz. Büyük sinir a??na geçilmez.
+?P3	Medyan gecikme > 2 sn veya arayüz–model uyumsuzlu?u (Dü?ük / Orta).	Sözlük 5.000 terimle s?n?rlan?r; model bir kez yüklenir; 100 ileti çevrimd??? ç?kt?yla tek tek kar??la?t?r?l?r.
+?P4	API faturas? yürütücü ad?na kesilemez veya yeniden yaz?m reddedilir (Orta / Yüksek).	Hizmet bedeli 0 TL yap?l?r; yerel aç?k a??rl?kl? bir üretken model kullan?l?r. D?? CEAS-08 ve zaman testi de?i?mez.
+Tablo 3. Her i? paketi için somut risk ve B plan?.
+3.3 Ara?t?rma Olanaklar?
+Mevcut altyap?	Projedeki kullan?m?
+Bilgisayar mühendisli?i laboratuvar bilgisayarlar?	Temizleme, e?itim, gecikme ölçümü, arayüz (?P2–?P4)
+Üniversite elektronik kütüphanesi	At?f yap?lan makalelere eri?im
+Standart ofis yaz?l?m?	Tablolar, Gantt, öneri metni
+Tablo 4. Üniversitenin hâlihaz?rda sa?lad??? olanaklar. Bunlar bütçede tekrar istenmez.
+4. Yayg?n Etki
+Ç?kt? türü	Beklenen ç?kt?
+Bilimsel / akademik	Bir ulusal ö?renci veya mühendislik toplant?s?na bildiri; sa?laml?k sonuçlar?n? içeren deney notu. Be? dergi makalesi vaat edilmez.
+Ekonomik / ticari / toplumsal	Etkili sözcükleri gösteren çal??an arayüz; yaz?l? deney protokolü; lisans izin verdi?i ölçüde bölünme betimlemesi. Patent beklenmez.
+Ara?t?rmac? yeti?tirme	?ki lisans ö?rencisi için denetimli ara?t?rma döngüsü; bitirme projesine uzatma; ileride Türkçe oltalama metni için temel.
+Tablo 5. On iki ay?n sonunda beklenen ç?kt?lar.
+5. Bütçe Talep Çizelgesi
+Laboratuvar bilgisayarlar? e?itim için yeterlidir; bilgisayar, h?zland?r?c? veya bulut hesaplama istenmez. Konferans, yay?n, patent, yemek ve konaklama uygun kalem de?ildir. Seyahat s?f?rd?r. ?ki SSD veya kesintisiz güç kayna??, birkaç yüz MB’l?k metin derlemesi için ?i?kin görünür; bu nedenle tek ta??nabilir bellek ve üretken yeniden yaz?m için s?n?rl? hizmet bedeli talep edilir.
+31 Ekim 2026 tarihli Türkiye perakende kar??la?t?rmas?nda 512 GB ta??nabilir kat? hâl bellek 3.799 TL olarak listelenmi?tir; talep 3.800 TL’dir. Üretken yeniden yaz?m için API hizmet bedeli 1.000 TL’dir. Toplam 4.800 TL’dir. Fatura yürütücü ad?na kesilemezse hizmet kalemi 0 TL yap?l?r ve yerel aç?k model kullan?l?r; bu durumda toplam 3.800 TL’ye dü?er. Dayan?kl? demirba? proje sonunda üniversite envanterine i?lenir.
+Kalem	Tür	Adet	Birim (TL)	Toplam (TL)	Ba?lant?	Gerekçe
+Ta??nabilir kat? hâl bellek, 512 GB	Makine/Teçhizat	1	3.800	3.800	?P1–?P4	Dondurulmu? bölme ve kay?tl? model dosyalar?. 31.10.2026’da 3.799 TL.
+Üretken dil modeli API hizmeti	Hizmet Al?m?	1	1.000	1.000	?P4 / H2	E?le?tirilmi? oltalama yeniden yaz?m?. Fatura kesilemezse 0 TL + yerel model.
+Tablo 6. Ayr?nt?l? bütçe kalemleri. Marka ad? yaz?lmaz.
+Bütçe türü	Talep (TL)	Gerekçe
+Sarf Malzeme	0	Tüketilen malzeme yoktur.
+Makine/Teçhizat – Demirba?	3.800	Bir adet 512 GB ta??nabilir bellek.
+Hizmet Al?m?	1.000	Üretken yeniden yaz?m API bedeli; fatura ko?ulu sa?lanmazsa 0.
+Ula??m	0	Tüm i? kampüstedir.
+TOPLAM	4.800	2026 2209-A tavan? 12.000 TL içindedir. TYBS’ye yaz?lacak tutar budur.
+Tablo 7. Bütçe özeti. 3.800 + 1.000 = 4.800 TL.
+6. Belirtmek ?stedi?iniz Di?er Konular
+Ön çal??malar. Konu seçimi, kapsam (yaln?zca ?ngilizce gövde metni), ba?ar? e?iklerinin ilk sürümü, gereksinimler ve yaz?l?m diyagramlar? tamamlanm??t?r. E?itilmi? model ve ölçülmü? MCC henüz yoktur.
+Etik. Yeni kat?l?mc?, anket, ses, sa?l?k veya giyilebilir veri yoktur. Kamuya aç?k gerçek yaz??malar ad ve adres içerebilir; do?rudan kimlikler yer tutucuya çevrilir. Ay 1’de etik kuruldan muafiyet veya uygun belgenin teyidi istenir; yan?t gelmeden e?itim ba?lamaz.
+Üretken araçlar. Bu metnin derlenmesinde üretken yaz?m arac? yard?mc? olarak kullan?lm??t?r. Her cümle, ?ekil ve kaynaktan ekip sorumludur. Bilimsel kaynaklar DOI veya yay?mc? sayfas?ndan do?rulanm??t?r.
+TYBS notu. Bu öneride ders kodu, ödev numaras?, ö?renci numaras? ve ders içi sunum tarihleri yer almaz. Bütçe tablosundaki 4.800 TL ile sisteme girilen tutar birebir ayn? olmal?d?r.
+
+7. Ekler
+Ek 1. Kaynaklar
+[1]–[3] resmi istatistik raporlar?d?r; bilimsel on kayna??n d???ndad?r. [4]–[14] bilimsel kaynaklard?r (en az yar?s? 2021–2026). [15]–[17] veri kümesi kaynaklar?d?r. IEEE numaral? at?f kullan?lm??t?r.
+[1] Anti-Phishing Working Group, “Phishing activity trends report, 4th quarter 2025,” APWG, 2026. [Online]. Available: https://docs.apwg.org/reports/apwg_trends_report_q4_2025.pdf
+[2] Anti-Phishing Working Group, “Phishing activity trends report, 2nd quarter 2026,” APWG, 2026. [Online]. Available: https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf
+[3] Verizon, “2026 Data Breach Investigations Report,” Verizon, 2026. [Online]. Available: https://www.verizon.com/business/resources/T335/reports/2026-dbir-data-breach-investigations-report.pdf
+[4] S. Salloum, T. Gaber, S. Vadera, and K. Shaalan, “A systematic literature review on phishing email detection using natural language processing techniques,” IEEE Access, vol. 10, pp. 65703–65727, 2022, doi: 10.1109/ACCESS.2022.3183083.
+[5] S. A. Salloum, T. Gaber, S. Vadera, and K. Shaalan, “Phishing email detection using natural language processing techniques: A literature survey,” Procedia Computer Science, vol. 189, pp. 19–28, 2021, doi: 10.1016/j.procs.2021.05.077.
+[6] T. Gangavarapu, C. D. Jaidhar, and B. Chanduka, “Applicability of machine learning in spam and phishing email filtering: review and approaches,” Artificial Intelligence Review, vol. 53, no. 7, pp. 5019–5081, 2020, doi: 10.1007/s10462-020-09814-9.
+[7] K. Thakur, M. L. Ali, M. A. Obaidat, and A. Kamruzzaman, “A systematic review on deep-learning-based phishing email detection,” Electronics, vol. 12, no. 21, Art. no. 4545, 2023, doi: 10.3390/electronics12214545.
+[8] P. H. Kyaw, J. Gutierrez, and A. Ghobakhlou, “A systematic review of deep learning techniques for phishing email detection,” Electronics, vol. 13, no. 19, Art. no. 3823, 2024, doi: 10.3390/electronics13193823.
+[9] A. Alhogail and A. Alsabih, “Applying machine learning and natural language processing to detect phishing email,” Computers & Security, vol. 110, Art. no. 102414, 2021, doi: 10.1016/j.cose.2021.102414.
+[10] A. Al Tawil, L. Almazaydeh, D. Qawasmeh, B. Qawasmeh, M. Alshinwan, and K. Elleithy, “Comparative analysis of machine learning algorithms for email phishing detection using TF-IDF, Word2Vec, and BERT,” Computers, Materials & Continua, vol. 81, no. 2, 2024, doi: 10.32604/cmc.2024.057279.
+[11] R. Meléndez, M. Ptaszynski, and F. Masui, “Comparative investigation of traditional machine-learning models and transformer models for phishing email detection,” Electronics, vol. 13, no. 24, Art. no. 4877, 2024, doi: 10.3390/electronics13244877.
+[12] P. Bountakas and C. Xenakis, “HELPHED: Hybrid ensemble learning phishing email detection,” Journal of Network and Computer Applications, vol. 210, Art. no. 103545, 2023, doi: 10.1016/j.jnca.2022.103545.
+[13] Z. A. Güven, “Türkçe e-postalarda spam tespiti için makine ö?renme yöntemlerinin ve dil modellerinin analizi,” Avrupa Bilim ve Teknoloji Dergisi, no. 47, pp. 1–6, 2023, doi: 10.31590/ejosat.1234079.
+[14] A. I. Champa, M. F. Rabbi, and M. F. Zibran, “Curated datasets and feature analysis for phishing email detection with machine learning,” in Proc. 3rd IEEE Int. Conf. Computing and Machine Intelligence (ICMI), 2024, pp. 1–7, doi: 10.1109/icmi60790.2024.10585821.
+[15] J. Nazario, “Phishing corpus,” [Online]. Available: https://monkey.org/~jose/phishing/
+[16] Apache SpamAssassin Project, “Public corpus,” [Online]. Available: https://spamassassin.apache.org/old/publiccorpus/
+[17] B. Klimt and Y. Yang, “The Enron corpus: A new dataset for email classification research,” in Proc. European Conf. Machine Learning (ECML), LNCS, vol. 3201, 2004, pp. 217–226, doi: 10.1007/978-3-540-30115-8_22.
+Ek 2. Gereksinimler ve ?zlenebilirlik
+Kod	Gereksinim	?P / s?nama
+FR-1	Kullan?c? ?ngilizce gövde metni yap??t?r?r	?P3
+FR-2	Sistem oltalama veya me?ru etiketi döndürür	?P3
+FR-3	Karar? en çok etkileyen sözcükler gösterilir	?P3
+FR-4	Yak?n kopyalar ayn? bölünme grubunda kal?r	?P1
+FR-5	Kaynak/tarih izleri temizlikte kald?r?l?r; kaynak denetimi yap?l?r	?P1
+FR-6	Zaman, yeniden yaz?m ve CEAS-08 sa?laml?k raporlar? üretilir	?P4
+NFR-1	Do?rulama MCC ? 0,70 ve oltalama F1 ? 0,80	?P2
+NFR-2	Gecikme havuzunda medyan ? 2 sn (test kümesi de?il)	?P3
+NFR-3	Arayüz ? çevrimd??? model 100/100 etiket uyumu	?P3
+NFR-4	Özel h?zland?r?c? yok; laboratuvar bilgisayar?	?P2–?P4
+Tablo 8. Güncellenmi? i?levsel ve i?levsel olmayan gereksinimler.
+Ek 3. Destekleyici Diyagramlar
+
+?ekil 3. Kullan?m durumu diyagram? (etkili sözcükleri görme eklendi).
+
+?ekil 4. S?n?f kartlar?. E?itim boru hatt? vektörle?tiriciyi ve s?n?fland?r?c?y? fit eder; arayüz yeniden e?itmez.
+Ek 4. ?? K?r?l?m? (?P içinde)
+• ?P1.1 Kaynak lisanslar?n? kaydet. ?P1.2 Nazario Date ba?l?klar?n? ayr??t?r; T=2018. ?P1.3 ?ki me?ru kayna?? birle?tir; kaynak izlerini sil. ?P1.4 Yak?n kopyalar? grupla; 70/15/15 böl. ?P1.5 Kaynak-tahmin denetimi.
+• ?P2.1 Kelime TF–IDF adaylar?. ?P2.2 Kelime+karakter adaylar?. ?P2.3 Do?rulama e?i?i. ?P2.4 Modeli kilitle.
+• ?P3.1 Arayüz. ?P3.2 Etkili sözcük listesi. ?P3.3 Gecikme havuzu. ?P3.4 100/100 uyum.
+• ?P4.1 Zaman testi. ?P4.2 Üretken yeniden yaz?m + McNemar. ?P4.3 CEAS-08. ?P4.4 H1–H4 raporu.
